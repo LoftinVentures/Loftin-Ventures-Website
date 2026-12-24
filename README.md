@@ -30,3 +30,7 @@ Pushing to the connected production branch should trigger a Vercel deployment. C
 ## Environment
 
 Phase 1 has no required environment variables. Future CRM, checkout, scheduling, and product analytics integrations must be configured with server-side environment variables; never commit secrets.
+
+## Beat Your Guess demo
+
+`/play` is a standalone push-up game (`public/play.html`, `public/play/counter.js`). It is not linked from the site and is marked noindex. The front camera counts reps on the phone itself; no video is stored or sent. `next.config.ts` allows the camera on that one path only.

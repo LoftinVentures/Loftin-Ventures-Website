@@ -36,7 +36,21 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      {
+        // The push-up game counts reps with the front camera. No other page may.
+        source: "/play",
+        headers: [
+          {
+            key: "Permissions-Policy",
+            value:
+              "camera=(self), geolocation=(), microphone=(), payment=(), usb=()",
+          },
+        ],
+      },
     ];
+  },
+  async rewrites() {
+    return [{ source: "/play", destination: "/play.html" }];
   },
 };
 
