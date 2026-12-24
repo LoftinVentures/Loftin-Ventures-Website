@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beat Your Guess</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Guess how many push-ups you can do in 60 seconds. Then beat it.">
+<style>
+:root{--blue:#1746b8;--red:#cf2219;--yellow:#ffcb1f;--ink:#14110f;--white:#fff;
+--big:"HelveticaNeue-CondensedBlack","Avenir Next Condensed","Roboto Condensed",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--blue);color:var(--white);font:17px/1.45 -apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;
+-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body[data-s=play]{background:var(--red)}
+body.beat{background:var(--yellow);color:var(--ink)}
+section{display:none;min-height:100%;max-width:520px;margin:auto;flex-direction:column;justify-content:center;gap:18px;text-align:center;
+padding:max(20px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom))}
+body[data-s=guess] #guess,body[data-s=setup] #setup,body[data-s=cal] #cal,body[data-s=play] #play,body[data-s=done] #done{display:flex}
+h1,h2{font-family:var(--big);font-weight:900;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:38px}h2{font-size:38px}p{margin:0}
+.plate{width:min(64vw,290px,34vh);aspect-ratio:1;border-radius:50%;margin:auto;display:grid;place-content:center;
+background:radial-gradient(circle,#0f3189 0 44%,#fff 44.5% 46%,var(--blue) 46.5% 61%,#0f3189 61.5% 64%,#2459d6 64.5% 100%);
+box-shadow:0 14px 0 #0c2a78}
+.plate output,.plate b{font:900 clamp(52px,17vw,80px)/1 var(--big)}
+.row{display:flex;gap:12px;justify-content:center}
+button{font:inherit;font-weight:700;font-size:18px;min-height:56px;border:0;border-radius:14px;padding:12px 22px;cursor:pointer;background:var(--yellow);color:var(--ink)}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.row button{flex:1;background:#0f3189;color:#fff;font-size:22px}
+.quiet{background:none;color:inherit;text-decoration:underline;font-weight:500;font-size:16px;min-height:44px}
+.dare{background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;font-weight:600}
+svg{width:100%;height:auto;display:block}
+ol{margin:0;padding-left:1.3em;text-align:left;display:grid;gap:8px}
+small{font-size:14px;opacity:.9}
+#count{font:900 min(62vw,46vh,330px)/.85 var(--big);font-variant-numeric:tabular-nums}
+#say{font:900 30px/1.1 var(--big);min-height:66px}
+#clock{font:900 44px/1 var(--big);font-variant-numeric:tabular-nums}
+.meter{height:18px;border-radius:9px;background:#0003;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left}
+#calNum{font:900 150px/1 var(--big)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#0f3189;border-radius:16px;padding:16px 6px}
+.sum b{display:block;font:900 42px/1 var(--big)}
+table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:8px 4px;border-top:1px solid #ffffff40}th{font-weight:600}
+video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;top:0}
+</style>
+</head>
+<body data-s="guess">
+<section id="guess">
+  <p class="dare" id="dare" hidden></p>
+  <h1>How many push-ups can you do in 60 seconds?</h1>
+  <div class="plate"><output id="g" aria-live="polite">20</output></div>
+  <div class="row"><button id="m5">−5</button><button id="m1">−1</button><button id="p1">+1</button><button id="p5">+5</button></div>
+  <button id="lock">Lock in my guess</button>
+  <p>Knees or toes, both count.</p>
+</section>
+
+<section id="setup">
+  <h2>Put your phone on the floor, screen up</h2>
+  <svg viewBox="0 0 360 170" role="img" aria-label="A person at the top of a push-up with the phone on the floor under their face">
+    <path d="M0 150H360V170H0z" fill="#0c2a78"/>
+    <path d="M98 142 116 76h64l18 66z" fill="#ffcb1f" opacity=".3"/>
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M182 74 262 104 326 138" stroke-width="22"/><path d="M190 78 194 142" stroke-width="13"/></g>
+    <circle cx="148" cy="62" r="19" fill="#fff"/>
+    <rect x="120" y="140" width="56" height="9" rx="3" fill="#ffcb1f"/>
+    <path d="M326 138l4 10" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+  </svg>
+  <ol>
+    <li>Set it under your face, flat, so the front camera looks up at you. You never touch it.</li>
+    <li>Turn your sound on. You'll hear when to move.</li>
+    <li>First, one slow practice rep so it learns your top and bottom.</li>
+  </ol>
+  <p id="err" class="dare" role="alert" hidden></p>
+  <button id="cam">Turn on the camera</button>
+  <button id="friend" class="quiet">No camera? Have a friend tap each rep</button>
+  <small>Video stays on your phone. It isn't shown, saved or sent. Stop if anything hurts.</small>
+</section>
+
+<section id="cal">
+  <h2 id="calSay">Get into the top position</h2>
+  <div id="calNum" aria-live="assertive"></div>
+  <p id="calHint">Arms straight, face over the phone.</p>
+</section>
+
+<section id="play">
+  <div id="clock">60</div>
+  <div id="count">0</div>
+  <p id="say"></p>
+  <div class="meter" id="meter"><i id="bar"></i></div>
+  <button class="quiet" id="stop">I'm done</button>
+</section>
+
+<section id="done">
+  <h2 id="head"></h2>
+  <div class="plate"><b id="score"></b><span>points</span></div>
+  <div class="sum"><span><b id="rG"></b>guess</span><span><b id="rR"></b>reps</span><span><b id="rB"></b>bonus</span></div>
+  <p id="why"></p>
+  <button id="share">Challenge a friend</button>
+  <p id="shared" role="status"></p>
+  <table><caption>Your best on this phone</caption><tbody id="best"></tbody></table>
+  <button class="quiet" id="again">Go again</button>
+</section>
+<video id="v" playsinline muted></video>
+<script src="/play/counter.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const { RepCounter, W, H } = PushupCounter;
+const SECONDS = 60, video = $("v");
+const canvas = document.createElement("canvas");
+canvas.width = W; canvas.height = H;
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+let guess = 20, stream = null, counter = null, reps = 0, run = 0, playing = false, audio = null, lock = null, result = null;
+
+const show = s => { document.body.dataset.s = s; scrollTo(0, 0); };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// Sound has to be started by a tap on iPhones.
+function wakeSound() {
+  try { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {}
+}
+function beep(freq, ms = 120) {
+  if (!audio) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.frequency.value = freq; g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + ms / 1000);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + ms / 1000);
+}
+function speak(text) {
+  try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text)); } catch {}
+}
+function grab() {
+  ctx.drawImage(video, 0, 0, W, H);
+  const d = ctx.getImageData(0, 0, W, H).data, out = new Float32Array(W * H);
+  for (let i = 0; i < out.length; i++) out[i] = .3 * d[i * 4] + .59 * d[i * 4 + 1] + .11 * d[i * 4 + 2];
+  return out;
+}
+async function sample(ms) {
+  const frames = [], end = performance.now() + ms;
+  while (performance.now() < end) { frames.push(grab()); await wait(40); }
+  return frames;
+}
+function stopCamera() {
+  stream?.getTracks().forEach(t => t.stop());
+  stream = null; video.srcObject = null;
+  lock?.release().catch(() => {}); lock = null;
+}
+async function keepAwake() { try { lock = await navigator.wakeLock.request("screen"); } catch {} }
+function fail(text) { run++; playing = false; stopCamera(); $("err").textContent = text; $("err").hidden = false; show("setup"); }
+
+function setGuess(n) { guess = Math.max(1, Math.min(150, n)); $("g").textContent = guess; }
+for (const [id, d] of [["m5", -5], ["m1", -1], ["p1", 1], ["p5", 5]]) $(id).onclick = () => setGuess(guess + d);
+$("lock").onclick = () => { $("err").hidden = true; show("setup"); };
+
+$("cam").onclick = async () => {
+  wakeSound(); speak("Get into the top position");
+  $("err").hidden = true;
+  const me = ++run;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 320 }, frameRate: { ideal: 30 } } });
+    video.srcObject = stream;
+    await video.play();
+  } catch {
+    return fail("The camera didn't start. Allow it for this page in your browser settings, open the page in Safari or Chrome, or use a friend.");
+  }
+  if (me !== run) return stopCamera();
+  keepAwake();
+  await calibrate(me);
+};
+
+async function calibrate(me) {
+  show("cal");
+  const step = async (say, hint, seconds) => {
+    $("calSay").textContent = say; $("calHint").textContent = hint; speak(say);
+    for (let s = seconds; s; s--) { $("calNum").textContent = s; await wait(1000); if (me !== run) return false; }
+    $("calNum").textContent = "Hold"; return true;
+  };
+  if (!await step("Get into the top position", "Arms straight, face over the phone.", 5)) return;
+  const top = await sample(900); beep(660);
+  if (!await step("Go down and hold", "Chest low, like your best rep.", 3)) return;
+  const bottom = await sample(700); beep(660);
+  counter = new RepCounter(top, bottom);
+  if (!counter.usable) return fail("I couldn't tell your top from your bottom. Move the phone right under your face, add some light, and try again.");
+  if (!await step("Back up. Get ready", "Your 60 seconds start after the countdown.", 4)) return;
+  play(me, true);
+}
+
+$("friend").onclick = () => { wakeSound(); $("err").hidden = true; keepAwake(); play(++run, false); };
+
+function tally() {
+  reps++;
+  $("count").textContent = reps;
+  if (reps === guess) { document.body.classList.add("beat"); $("say").textContent = "That was your guess. Keep going."; beep(1175, 500); speak("That was your guess. Keep going."); }
+  else { beep(reps > guess ? 990 : 780, 90); if (reps > guess) $("say").textContent = `${reps - guess} past your guess`; }
+}
+
+function play(me, withCamera) {
+  reps = 0; playing = true;
+  document.body.classList.remove("beat");
+  $("count").textContent = 0; $("clock").textContent = SECONDS;
+  $("say").textContent = withCamera ? `Your guess: ${guess}` : `Tap anywhere for each rep. Guess: ${guess}`;
+  $("meter").hidden = !withCamera;
+  show("play"); beep(1320, 350); speak("Go");
+  const start = performance.now();
+  let lastFrame = -1;
+  (function tick() {
+    if (me !== run || !playing) return;
+    const now = performance.now(), left = SECONDS - (now - start) / 1000;
+    if (left <= 0) return finish();
+    $("clock").textContent = Math.ceil(left);
+    if (withCamera && video.currentTime !== lastFrame) {
+      lastFrame = video.currentTime;
+      if (counter.push(grab(), now)) tally();
+      $("bar").style.transform = `scaleX(${Math.max(0, Math.min(1, counter.depth))})`;
+    }
+    requestAnimationFrame(tick);
+  })();
+  $("play").onpointerdown = withCamera ? null : e => { if (playing && e.target.id !== "stop") tally(); };
+}
+$("stop").onclick = () => playing && finish();
+
+// Bonus is capped at a quarter of the guess, so a very low guess earns very little.
+const bonusFor = (g, r) => Math.max(0, Math.min(r - g, Math.ceil(g / 4)));
+
+function finish() {
+  playing = false; run++; stopCamera(); beep(440, 700); speak(`Time. ${reps}`);
+  document.body.classList.remove("beat");
+  const bonus = bonusFor(guess, reps), over = reps - guess;
+  result = { guess, reps, score: reps + bonus };
+  $("head").textContent = over > 0 ? `You beat your guess by ${over}` : over === 0 ? "You hit your guess exactly" : `${-over} short of your guess`;
+  $("score").textContent = result.score; $("rG").textContent = guess; $("rR").textContent = reps; $("rB").textContent = `+${bonus}`;
+  $("why").textContent = over > bonus ? `Bonus tops out at a quarter of your guess. Guess closer to ${reps} next time to earn more.` : over > 0 ? "Every rep past your guess earned a bonus point." : "Reps past your guess earn bonus points.";
+  let all = [];
+  try { all = JSON.parse(localStorage.getItem("byg") || "[]"); } catch {}
+  if (reps) all.push(result);
+  all = all.sort((a, b) => b.score - a.score).slice(0, 5);
+  try { localStorage.setItem("byg", JSON.stringify(all)); } catch {}
+  $("best").replaceChildren(...all.map(a => {
+    const tr = document.createElement("tr");
+    for (const t of [`${a.score} points`, `guessed ${a.guess}`, `did ${a.reps}`]) tr.insertCell().textContent = t;
+    return tr;
+  }));
+  $("shared").textContent = "";
+  show("done");
+}
+
+$("share").onclick = async () => {
+  const text = `I guessed ${result.guess} push-ups in 60 seconds and did ${result.reps}. What's your number?`;
+  const url = `${location.origin}/play?g=${result.guess}&r=${result.reps}`;
+  try {
+    if (navigator.share) await navigator.share({ text, url });
+    else { await navigator.clipboard.writeText(`${text} ${url}`); $("shared").textContent = "Copied. Paste it to a friend."; }
+  } catch (e) { if (e.name !== "AbortError") $("shared").textContent = `Copy this: ${text} ${url}`; }
+};
+$("again").onclick = () => show("guess");
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && stream) fail("The game stopped because you left the page. Start again when you're ready.");
+});
+
+const q = new URLSearchParams(location.search), g = parseInt(q.get("g"), 10), r = parseInt(q.get("r"), 10);
+if (g > 0 && r > 0 && g <= 150 && r <= 300) {
+  $("dare").textContent = `Your friend guessed ${g} and did ${r}. What's your number?`;
+  $("dare").hidden = false;
+}
+}
+</script>
+</body>
+</html>
