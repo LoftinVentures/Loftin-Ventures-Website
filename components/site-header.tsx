@@ -2,9 +2,9 @@ import Link from "next/link";
 import { AnalyticsLink } from "@/components/analytics-link";
 
 const navigation = [
-  { href: "/#included", label: "What you get" },
+  { href: "/#plan", label: "The plan" },
   { href: "/#calculator", label: "Calculator" },
-  { href: "/#investment", label: "Investment" },
+  { href: "/coaching", label: "Coaching" },
 ] as const;
 
 export function SiteHeader() {
@@ -23,11 +23,11 @@ export function SiteHeader() {
         </nav>
         <AnalyticsLink
           className="button button-small"
-          href="/apply"
-          eventName="application_started"
+          href="/#price"
+          eventName="plan_cta_clicked"
           eventLocation="header"
         >
-          Apply now <span aria-hidden="true">↗</span>
+          Get the plan <span aria-hidden="true">→</span>
         </AnalyticsLink>
       </div>
     </header>

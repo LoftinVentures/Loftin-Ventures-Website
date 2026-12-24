@@ -13,7 +13,7 @@ export default function DisclaimerPage() {
     <LegalPage
       eyebrow="Legal / 03"
       title="Fitness & Results Disclaimer"
-      intro="Training and nutrition changes carry real risk. Read this before using JAY L² content or applying for coaching."
+      intro="Training and nutrition changes carry real risk. Read this before using JAY L² content, following a workout plan, or applying for coaching."
     >
       <section>
         <h2>Not medical advice</h2>

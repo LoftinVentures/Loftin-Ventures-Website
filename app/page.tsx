@@ -1,78 +1,81 @@
+import Link from "next/link";
 import { AnalyticsLink } from "@/components/analytics-link";
+import { PlanButton } from "@/components/plan-button";
 import { SectionHeading } from "@/components/section-heading";
 import { StartPointCalculator } from "@/components/start-point-calculator";
+import { plan } from "@/lib/site";
 
 const included = [
   {
     number: "01",
-    title: "A plan built around your life",
-    copy: "Three focused strength sessions using the equipment, schedule, and training experience you actually have.",
+    title: "All 12 weeks, laid out",
+    copy: "Every workout is written for you. Each one ends with a last set where you try to go past the number you had in mind.",
   },
   {
     number: "02",
-    title: "Clear nutrition targets",
-    copy: "Calories, protein, meal guardrails, and practical rules for restaurants, travel, weekends, and family meals.",
+    title: "A bad-night version",
+    copy: "A 10-minute swap for every workout, for when someone wakes up or the day wins.",
   },
   {
     number: "03",
-    title: "Weekly course correction",
-    copy: "Your weight trend, waist, strength, recovery, and adherence determine what changes next—not guesswork.",
+    title: "A simple food page",
+    copy: "A few habits that work with family dinners. No calorie counting needed.",
   },
   {
     number: "04",
-    title: "Private accountability",
-    copy: "A direct weekly check-in plus weekday support when a hard decision or disrupted week threatens the plan.",
-  },
-  {
-    number: "05",
-    title: "Two formal recalibrations",
-    copy: "Deeper reviews to reset training, nutrition, recovery, and the next phase as your body responds.",
-  },
-  {
-    number: "06",
-    title: "A system you keep",
-    copy: "A personal 90-day maintenance plan so your result survives the end of the 16-week engagement.",
+    title: "One page to track it",
+    copy: "Write down what you lifted, so you can see it go up.",
   },
 ] as const;
 
-const process = [
+const phases = [
   {
-    number: "01",
-    title: "Measure the truth",
-    copy: "We establish your real baseline, constraints, and the few numbers that matter.",
+    weeks: "1–4",
+    title: "Show up",
+    copy: "Learn the moves with weights you can handle. The goal is three workouts a week.",
   },
   {
-    number: "02",
-    title: "Execute the minimum effective plan",
-    copy: "You train three days, hit clear nutrition targets, and stop relying on perfect weeks.",
+    weeks: "5–8",
+    title: "Add weight",
+    copy: "Same 30 minutes, with heavier dumbbells or more reps. Your log tells you which.",
   },
   {
-    number: "03",
-    title: "Adjust until it works",
-    copy: "We use your weekly data to remove friction, protect strength, and keep progress moving.",
+    weeks: "9–12",
+    title: "Push",
+    copy: "Harder sets and shorter rests. In week 12 you repeat week 1 and see how far your limit moved.",
   },
+] as const;
+
+const sampleWorkout = [
+  { move: "Goblet squat", sets: "3 sets of 10" },
+  { move: "Dumbbell floor press", sets: "3 sets of 10" },
+  { move: "One-arm row", sets: "3 sets of 10 each side" },
+  { move: "Suitcase carry", sets: "3 walks of 30 seconds each side" },
 ] as const;
 
 const faqs = [
   {
-    question: "Who is L² Rebuild for?",
-    answer:
-      "Busy fathers and high-performing men who used to feel athletic, want a visibly leaner waist without sacrificing strength, and can protect three training sessions each week.",
+    question: "I haven’t worked out in years. Is this for me?",
+    answer: "Yes. Week 1 is built for that. You start light and you pick the weight.",
   },
   {
-    question: "Do I need to live near Westfield or Carmel?",
+    question: "What equipment do I need?",
     answer:
-      "No. The founding cohort prioritizes local fathers, but coaching is delivered remotely and strong-fit applicants can join from anywhere.",
+      "A pair of dumbbells and some floor space. Adjustable dumbbells help later on.",
   },
   {
-    question: "What result is guaranteed?",
+    question: "What if I miss a week?",
     answer:
-      "No honest coach can guarantee a specific number of pounds or inches. I can guarantee a clear system, direct feedback, honest accountability, and decisions based on your data. Your result still depends on your effort, health, recovery, and consistency.",
+      "Pick up where you stopped. The plan has no dates in it, so there is nothing to catch up on.",
   },
   {
-    question: "What happens after I apply?",
+    question: "Does it have to be at night?",
+    answer: "No. Before work or at lunch is the same 30 minutes.",
+  },
+  {
+    question: "What if I have an injury or a health condition?",
     answer:
-      "If the fit looks strong, you will receive an invitation to a short call. We clarify your goal, constraints, and expectations before either of us makes a decision.",
+      "Talk to your doctor before you start, and skip anything that hurts. The plan is general fitness information, not medical advice.",
   },
 ] as const;
 
@@ -82,93 +85,71 @@ export default function Home() {
       <section className="hero section-dark" aria-labelledby="hero-title">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">L² Rebuild · 16-week private coaching</p>
+            <p className="eyebrow">{plan.name} · 12 weeks at home</p>
             <h1 id="hero-title">
-              Your body is the start.
-              <span>I’ll help you change your life.</span>
+              You have more in you <span>than you think.</span>
             </h1>
             <p className="hero-lede">
-              You bring three honest workouts a week. I bring the exact plan,
-              nutrition targets, accountability, and adjustments to make you
-              leaner, stronger, and harder to break—for good.
+              A home workout plan for dads who know something has to change.
+              Three 30-minute workouts a week, after the kids are in bed, with
+              one pair of dumbbells.
             </p>
             <p className="hero-promise">
-              No bullsh**. No punishment. No plan that collapses when life gets
-              busy.
+              No gym. No punishment. No plan that collapses when life gets busy.
             </p>
             <div className="button-row">
               <AnalyticsLink
                 className="button"
-                href="/apply"
-                eventName="application_started"
+                href="#price"
+                eventName="plan_cta_clicked"
                 eventLocation="hero"
               >
-                Apply for coaching <span aria-hidden="true">↗</span>
+                Get the plan for ${plan.price} <span aria-hidden="true">↓</span>
               </AnalyticsLink>
               <AnalyticsLink
                 className="text-link"
-                href="#calculator"
-                eventName="calculator_viewed"
+                href="#workout"
+                eventName="sample_workout_viewed"
                 eventLocation="hero"
               >
-                Calculate your starting point <span aria-hidden="true">↓</span>
+                See a workout <span aria-hidden="true">↓</span>
               </AnalyticsLink>
             </div>
             <p className="microcopy">
-              10 founding spots · Westfield / Carmel priority · Application only
+              Built by a dad who spent 6 years as a personal trainer
             </p>
           </div>
 
-          <aside className="protocol-card" aria-label="L squared Rebuild summary">
-            <p className="protocol-label">L² / REBUILD</p>
-            <div className="protocol-number">16</div>
-            <p className="protocol-unit">weeks</p>
+          <aside className="protocol-card" aria-label="Plan summary">
+            <p className="protocol-label">8:30 PM / KIDS DOWN</p>
+            <div className="protocol-number">30</div>
+            <p className="protocol-unit">minutes</p>
             <dl>
               <div>
                 <dt>Training</dt>
                 <dd>3× / week</dd>
               </div>
               <div>
-                <dt>Coaching</dt>
-                <dd>Private</dd>
+                <dt>Equipment</dt>
+                <dd>One pair of dumbbells</dd>
               </div>
               <div>
-                <dt>Founding rate</dt>
-                <dd>$1,000</dd>
+                <dt>Price</dt>
+                <dd>${plan.price} once</dd>
               </div>
             </dl>
           </aside>
         </div>
       </section>
 
-      <section className="signal-strip" aria-label="Program outcomes">
-        <div className="container signal-grid">
-          <div>
-            <span className="signal-index">01</span>
-            <strong>Leaner body</strong>
-            <span>Visible progress without a crash diet</span>
-          </div>
-          <div>
-            <span className="signal-index">02</span>
-            <strong>Real strength</strong>
-            <span>Performance protected while fat comes off</span>
-          </div>
-          <div>
-            <span className="signal-index">03</span>
-            <strong>Higher standard</strong>
-            <span>A repeatable system built to last</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-paper" id="included">
+      <section className="section section-paper" id="plan">
         <div className="container">
           <SectionHeading
             eyebrow="What you get"
-            title="Everything required to change. Nothing that wastes your time."
-            copy="This is not a folder of workouts or another app you forget to open. It is a focused coaching system with a real person watching the right numbers and correcting the plan."
+            title="A plan that fits the life you already have."
+            copy="You’re tired by noon and your kids want to play longer than you can. You need half an hour, a pair of dumbbells, and a reason to do one more rep than you planned."
           />
-          <ol className="deliverables-grid">
+          <ol className="deliverables-grid deliverables-grid-pairs">
             {included.map((item) => (
               <li key={item.number}>
                 <span>{item.number}</span>
@@ -183,13 +164,13 @@ export default function Home() {
       <section className="section section-dark method-compact" id="method">
         <div className="container">
           <SectionHeading
-            eyebrow="The method"
-            title="Simple enough to execute. Personal enough to work."
+            eyebrow="How the 12 weeks go"
+            title="Show up. Add weight. Push."
           />
           <ol className="phase-list phase-list-compact">
-            {process.map((phase) => (
-              <li key={phase.number}>
-                <span className="phase-number">{phase.number}</span>
+            {phases.map((phase) => (
+              <li key={phase.weeks}>
+                <span className="phase-number">Weeks {phase.weeks}</span>
                 <h3>{phase.title}</h3>
                 <p>{phase.copy}</p>
               </li>
@@ -198,55 +179,81 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section section-light" id="workout">
+        <div className="container split-layout">
+          <SectionHeading
+            eyebrow="A workout from week 1"
+            title="Guess your limit. Then beat it."
+            copy="Four moves, about 30 minutes with a warm-up. On your very last set, guess your limit, then try to beat it by one clean rep or a few more seconds. Stop if your form goes."
+          />
+          <ul className="workout-list">
+            {sampleWorkout.map((item) => (
+              <li key={item.move}>
+                <strong>{item.move}</strong>
+                <span>{item.sets}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section-paper" id="jay">
+        <div className="container split-layout">
+          <SectionHeading eyebrow="Who built this" title="Hi, I’m Jay." />
+          <div className="body-stack">
+            <p className="lead-paragraph">
+              I’m a dad with a baby at home. I was a personal trainer for 6 years
+              and I’ve trained over 100 people.
+            </p>
+            <p>
+              Training changed every part of my life for the better. I believe in
+              pushing yourself past what you think your limit is, and that you
+              don’t need a lot of equipment to do it.
+            </p>
+            <p>I made this plan because I want to change dads’ lives for the better.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-dark investment-section" id="price">
+        <div className="container investment-grid">
+          <div>
+            <p className="eyebrow">{plan.name}</p>
+            <h2>One price. Yours to keep.</h2>
+            <ul className="commitment-list">
+              <li>12 weeks of 30-minute workouts, three a week</li>
+              <li>A 10-minute version of every workout</li>
+              <li>The food page and the tracking page</li>
+            </ul>
+          </div>
+          <div className="price-block">
+            <p className="price-kicker">12-week plan</p>
+            <p className="price">${plan.price}</p>
+            <p className="price-option">once, no subscription</p>
+            <PlanButton className="button button-full" eventLocation="price" />
+            <p className="price-note">
+              {plan.checkoutUrl
+                ? "The plan arrives by email right after you pay."
+                : "Not on sale yet. Send the email and you’ll hear first."}
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="section calculator-section section-light" id="calculator">
         <div className="container calculator-layout">
           <SectionHeading
             eyebrow="Free starting-point calculator"
-            title="Know your first numbers in 60 seconds."
-            copy="Get an evidence-informed starting estimate for daily calories and protein while cutting fat and supporting strength. No email required."
+            title="Like numbers? Get yours in 60 seconds."
+            copy="The plan works without counting anything. If you want a target, this estimates daily calories and protein for losing fat while you get stronger. No email required."
           />
           <StartPointCalculator />
         </div>
       </section>
 
-      <section className="section section-dark investment-section" id="investment">
-        <div className="container investment-grid">
-          <div>
-            <p className="eyebrow">The commitment</p>
-            <h2>This works when you are done negotiating with yourself.</h2>
-            <ul className="commitment-list">
-              <li>You can protect three focused training sessions each week.</li>
-              <li>You will follow clear nutrition targets without chasing perfection.</li>
-              <li>You will report honestly—even when the week goes sideways.</li>
-              <li>You want a system you can keep, not another temporary sprint.</li>
-            </ul>
-            <p className="proof-note">
-              Founding cohort results will be measured and documented. No fake
-              testimonials. No manufactured transformations.
-            </p>
-          </div>
-          <div className="price-block">
-            <p className="price-kicker">16-week founding rate</p>
-            <p className="price">$1,000</p>
-            <p className="price-option">or 3 monthly payments of $375</p>
-            <AnalyticsLink
-              className="button button-full"
-              href="/apply"
-              eventName="application_started"
-              eventLocation="investment"
-            >
-              Apply for coaching <span aria-hidden="true">↗</span>
-            </AnalyticsLink>
-            <p className="price-note">
-              Application first. No payment is collected on this website.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-light faq-section">
+      <section className="section section-paper faq-section">
         <div className="container faq-grid">
-          <SectionHeading eyebrow="Straight answers" title="Before you apply." />
+          <SectionHeading eyebrow="Straight answers" title="Questions dads ask." />
           <div className="faq-list">
             {faqs.map((faq) => (
               <details key={faq.question}>
@@ -254,6 +261,10 @@ export default function Home() {
                 <p>{faq.answer}</p>
               </details>
             ))}
+            <p className="coaching-note">
+              Want me in your corner every week?{" "}
+              <Link href="/coaching">See private coaching</Link>.
+            </p>
           </div>
         </div>
       </section>
@@ -261,19 +272,9 @@ export default function Home() {
       <section className="final-cta section-orange">
         <div className="container final-cta-inner">
           <p className="eyebrow">Your move</p>
-          <h2>This can change more than your body.</h2>
-          <p>
-            If you are ready to stop restarting, apply. I will tell you directly
-            whether L² Rebuild is the right next move.
-          </p>
-          <AnalyticsLink
-            className="button button-dark"
-            href="/apply"
-            eventName="application_started"
-            eventLocation="final_cta"
-          >
-            Apply for L² Rebuild <span aria-hidden="true">↗</span>
-          </AnalyticsLink>
+          <h2>Your limit is further out than you believe.</h2>
+          <p>Half an hour, three nights a week. Find out what you’ve got.</p>
+          <PlanButton className="button button-dark" eventLocation="final_cta" />
         </div>
       </section>
     </main>

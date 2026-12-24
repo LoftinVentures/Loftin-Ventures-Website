@@ -15,7 +15,8 @@ const structuredData = {
       "@type": "Service",
       "@id": `${siteConfig.url}/#service`,
       name: "L² Rebuild",
-      description: siteConfig.description,
+      description:
+        "Sixteen weeks of private coaching for busy fathers ready to build a leaner, stronger body and a standard that lasts.",
       provider: { "@id": `${siteConfig.url}/#organization` },
       areaServed: "United States",
       offers: {

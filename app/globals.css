@@ -262,6 +262,10 @@ h3 {
   text-transform: uppercase;
 }
 
+[id] {
+  scroll-margin-top: 72px;
+}
+
 .section {
   padding-block: var(--section-space);
 }
@@ -756,6 +760,41 @@ h3 {
   margin: 0;
   color: var(--muted-light);
   font-size: 0.94rem;
+}
+
+.deliverables-grid-pairs {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.workout-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-light);
+  list-style: none;
+}
+
+.workout-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  border-bottom: 1px solid var(--line-light);
+  padding-block: 1.35rem;
+  font-size: 1.1rem;
+}
+
+.workout-list span {
+  color: var(--muted-light);
+}
+
+.coaching-note {
+  margin: 2rem 0 0;
+  color: var(--muted-light);
+}
+
+.coaching-note a {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .method-compact .section-heading {
@@ -1390,6 +1429,7 @@ h3 {
 
   .protocol-number {
     font-size: 7rem;
+    margin-bottom: 1.25rem;
   }
 
   .protocol-unit {

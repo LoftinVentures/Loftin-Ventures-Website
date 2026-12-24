@@ -4,8 +4,27 @@ export const siteConfig = {
   email: "lsquared.jay@gmail.com",
   location: "Westfield / Carmel, Indiana",
   description:
-    "Sixteen weeks of private coaching for busy fathers ready to build a leaner, stronger body and a standard that lasts.",
+    "A 12-week home workout plan for dads. Three 30-minute workouts a week with one pair of dumbbells, built by a dad and former personal trainer.",
 } as const;
+
+type Plan = {
+  name: string;
+  price: number;
+  /** Checkout page for the plan. While null, buy buttons open a launch-list email. */
+  checkoutUrl: string | null;
+};
+
+export const plan: Plan = {
+  name: "The After Bedtime Plan",
+  price: 79,
+  checkoutUrl: null,
+};
+
+export const planWaitlistHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+  `Tell me when ${plan.name} opens`,
+)}&body=${encodeURIComponent(
+  `Jay, email me when ${plan.name} is ready to buy.\n\nMy name:\n`,
+)}`;
 
 export const applicationQuestions = [
   "What is the single most important result you want over the next 16 weeks?",

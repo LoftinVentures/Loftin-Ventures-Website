@@ -13,7 +13,8 @@ export function SiteFooter() {
             Change your body. Raise your standard.
           </p>
         </div>
-        <div className="footer-links" aria-label="Legal links">
+        <div className="footer-links" aria-label="Footer links">
+          <Link href="/coaching">Coaching</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/disclaimer">Disclaimer</Link>

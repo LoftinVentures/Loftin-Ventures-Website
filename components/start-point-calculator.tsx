@@ -161,16 +161,16 @@ export function StartPointCalculator() {
             </div>
             <p className="result-copy">
               A calculator gives you a starting line—not a complete system. The
-              advantage comes from measuring your response and adjusting before
-              a bad week becomes another restart.
+              change comes from training week after week, including the bad
+              ones.
             </p>
             <AnalyticsLink
               className="button button-full"
-              href="/apply"
-              eventName="application_started"
+              href="#price"
+              eventName="plan_cta_clicked"
               eventLocation="calculator_result"
             >
-              Build my complete plan <span aria-hidden="true">↗</span>
+              Get the 12-week plan <span aria-hidden="true">→</span>
             </AnalyticsLink>
           </>
         ) : (

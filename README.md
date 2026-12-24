@@ -1,6 +1,6 @@
 # JAY L²
 
-The digital headquarters for JAY L²: high-accountability lean-strength coaching for busy fathers who want to lose fat without giving up strength.
+The digital headquarters for JAY L²: a 12-week home workout plan for dads (`/`), plus private coaching (`/coaching`, `/apply`).
 
 ## Local development
 
@@ -17,9 +17,13 @@ The production build is verified with:
 npm run check
 ```
 
+## The plan offer
+
+The name, price and checkout link live in `plan` in `lib/site.ts`. While `checkoutUrl` is `null`, the buy buttons open a launch-list email instead. Set it to the checkout page URL to start selling, and update the privacy page at the same time.
+
 ## Deployment
 
-The site is designed for Vercel and uses the Next.js App Router. The production domain is `https://www.loftinventures.com` until the JAY L² domain migration is complete.
+`vercel.json` sets the framework to Next.js, because the Vercel projects have no framework preset and otherwise return 404 for every page. The site is designed for Vercel and uses the Next.js App Router. The production domain is `https://www.loftinventures.com` until the JAY L² domain migration is complete.
 
 Pushing to the connected production branch should trigger a Vercel deployment. Confirm the branch and domain mappings in Vercel before merging.
 
